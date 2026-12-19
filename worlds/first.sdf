@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <world name="empty">
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry></collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp">
+      <static>true</static>
+      <pose>1.0 0 0.12 0 -0.3 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.8 0.6 0.02</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.8 0.6 0.02</size></box></geometry>
+          <material><ambient>1 0.4 0 1</ambient><diffuse>1 0.4 0 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="ball">
+      <pose>1.2 0 0.5 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia>
+        </inertial>
+        <collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0 0.3 1 1</ambient><diffuse>0 0.3 1 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
